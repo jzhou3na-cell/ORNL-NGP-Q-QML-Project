@@ -534,5 +534,13 @@ for ax, title, mse, rmse, mae, correlation in [
     ax.legend(loc="lower right")
     ax.text(
         0.04, 0.96,
-        f"MSE = {mse:.4e}\nRMSE = {rmse:.4e}\nMAE = {mae:.4e}\nPearson r = {correlation}"
+        f"MSE = {mse:.4e}\nRMSE = {rmse:.4e}\nMAE = {mae:.4e}\nPearson r = {correlation:.4f}",
+        transform=ax.transAxes, va="top", ha="left",
+        bbox=dict(boxstyle="round", facecolor="white", alpha=0.8),
     )
+
+    colorbar = fig.colorbar(mlp_points, cax=colorbar_ax)
+    colorbar.set_label(r"Absolute error, $|\hat{Y} - Y|$")
+
+    fig.savefig("mlp_qmlp_actual_vs_predicted.png", dpi=300, bbox_inches="tight")
+    plt.close(fig)
